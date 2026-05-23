@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💜</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(135deg,#ead7ff,#f7ebff);
+  min-height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+.side-decor{
+  position:absolute;
+  font-size:35px;
+  animation:float 4s infinite ease-in-out;
+}
+.left1{left:20px;top:20%;}
+.left2{left:40px;top:60%;}
+.right1{right:20px;top:25%;}
+.right2{right:40px;top:65%;}
+@keyframes float{
+  0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}
+}
+.page{
+  display:none;
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  text-align:center;
+  max-width:550px;
+  width:90%;
+  animation:fadeIn .8s;
+}
+.active{display:block;}
+h1,h2{color:#7e22ce;margin-bottom:20px;}
+p{margin-bottom:20px;font-size:18px;}
+button{
+  background:#c084fc;
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:12px;
+  cursor:pointer;
+  margin:8px;
+  font-size:16px;
+  transition:.3s;
+}
+button:hover{background:#a855f7;transform:scale(1.05);}
+@keyframes fadeIn{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
+.confetti{position:fixed;width:10px;height:10px;top:-10px;animation:fall 2s linear forwards;}
+@keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+#cake{
+  position:absolute;
+  font-size:50px;
+  cursor:pointer;
+  transition:.3s;
+}
+.game-box{position:relative;height:250px;border:2px dashed #d8b4fe;border-radius:20px;overflow:hidden;}
+</style>
+</head>
+<body>
+
+<div class='side-decor left1'>💜</div>
+<div class='side-decor left2'>🎈</div>
+<div class='side-decor right1'>✨</div>
+<div class='side-decor right2'>🎂</div>
+
+<div id='page1' class='page active'>
+<h1>🎉 vaa da venna 🎉</h1>
+<p>A very important idiot has entered 😆💜</p>
+<button onclick='showPage(2)'>Button ah amukku da💜</button>
+</div>
+
+<div id='page2' class='page'><h2>😂 crct ahh sollu da </h2><p>Road la irukkum pallam nee tha ennoda ?</p><button onclick='nextQuestion()'>Vellam😭</button><button onclick='nextQuestion()'>Chellam👴</button></div>
+<div id='page3' class='page'><h2>🤣 takkunu sollu</h2><p> Fridge la irukkum Ice uh ne tha enakku yetha ??</p><button onclick='nextQuestion()'>Loosu 😭</button><button onclick='nextQuestion()'>Piece uh 😂</button></div>
+<div id='page4' class='page'><h2>😆Nall yosii daa</h2><p> Enakku earings ah ice cream ah ?? </p><button onclick='nextQuestion()'>Ice Cream😋</button><button onclick='nextQuestion()'>Earings😭</button></div>
+<div id='page5' class='page'><h2>🤪 Question 4</h2><p>Mallipoo na Vaasam un mela Enakku??</p><button onclick='nextQuestion()'>Passam😁</button><button onclick='nextQuestion()'>Passammmmm😁😁</button></div>
+<div id='page6' class='page'><h2>🧐Itha kadaisii</h2><p>Shoee ah Chappal ahh?? (Chappal tha solra 🥿) </p><button onclick='nextQuestion()'>chappal🥿</button><button onclick='nextQuestion()'>Shoe👞</button></div>
+
+<div id='page7' class='page'>
+<h2>🧠 Moolaiku konja neram vela kudu</h2>
+<p>Match the same emojis to win 😆💜</p>
+<div id='memory-game' style='display:grid;grid-template-columns:repeat(3,80px);gap:10px;justify-content:center;margin:20px;'></div>
+<p id='memory-status'>Find all pairs 🎂💜😂</p>
+</div>
+
+<div id='page8' class='page'>
+<h2>🎆 You Did It! 🎆</h2>
+<p>WOWWW you survived all the games 🥹💜</p>
+<button onclick='showPage(9)'>Reveal Surprise 🎁</button>
+</div>
+
+<div id='page9' class='page'>
+<h1>🎂 Happiee Birthday da Sumanthh uhh💜 🎂</h1>
+<p> May this bday grant all your wishes 💌✨
+Yeppavum happiee ah iru da antha sirippa niruthatha😉
+Yethoo ennala mudinjathu itha daa vechikoo unnoda poranthanaal surprisee uhh😁</p>
+<p>🎈🎆🎉💜🥳</p>
+</div>
+
+<script>
+let emojis=['🎂','🎂','💜','💜','😂','😂']; let flipped=[]; let matched=0;
+
+function showPage(num){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('page'+num).classList.add('active');
+ if(num===7) createMemoryGame();
+ 
+}
+
+function nextQuestion(){
+ showConfetti();
+ let current=parseInt(document.querySelector('.page.active').id.replace('page',''));
+ setTimeout(()=>showPage(current+1),1500);
+}
+
+function showConfetti(){
+ for(let i=0;i<50;i++){
+  let c=document.createElement('div');
+  c.className='confetti';
+  c.style.left=Math.random()*window.innerWidth+'px';
+  c.style.background=['#ff0','#f0f','#0ff','#f00','#0f0'][Math.floor(Math.random()*5)];
+  c.style.animationDuration=(Math.random()*2+1)+'s';
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),3000);
+ }
+}
+
+function createMemoryGame(){
+ const game=document.getElementById('memory-game');
+ game.innerHTML='';
+ flipped=[]; matched=0;
+ let shuffled=[...emojis].sort(()=>Math.random()-0.5);
+ shuffled.forEach((emoji,index)=>{
+   let card=document.createElement('button');
+   card.innerText='❓';
+   card.dataset.emoji=emoji;
+   card.style.fontSize='30px';
+   card.style.height='80px';
+   card.onclick=()=>flipCard(card);
+   game.appendChild(card);
+ });
+}
+
+function flipCard(card){
+ if(flipped.length<2 && card.innerText==='❓'){
+   card.innerText=card.dataset.emoji;
+   flipped.push(card);
+ }
+ if(flipped.length===2){
+   setTimeout(()=>{
+     if(flipped[0].dataset.emoji===flipped[1].dataset.emoji){
+       matched++;
+       showConfetti();
+       if(matched===3){
+         document.getElementById('memory-status').innerText='🎉 You Won!!';
+         setTimeout(()=>showPage(8),2000);
+       }
+     } else {
+       flipped[0].innerText='❓';
+       flipped[1].innerText='❓';
+     }
+     flipped=[];
+   },800);
+ }
+}
+</script>
+
+</body>
+</html>
+
+
